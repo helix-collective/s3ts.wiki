@@ -150,7 +150,7 @@ python s3ts.zip flush-cache junk-1.0 junk-1.2
 The command accepts `--verbose` and `--dry-run` commands making it possible to see how much data will be removed.
 
 ## upload-many
-The `upload` subcommand (described above) creates a single named trees on S3. The `upload-many` command is used to create a collection of named trees. These trees will generally contains mostly common files, but with certain files that need to vary.
+The `upload` subcommand (described above) creates a single named tree on S3. The `upload-many` command is used to create a collection of named trees. These trees will generally contains mostly common files, but with certain files that need to vary.
 
 Running this command:
 
