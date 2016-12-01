@@ -161,7 +161,7 @@ Fetching DDS-v2.1.6b...
 ---
 Updated config/base_constants.js (size 3,318)
 Updated thirdparty/chrome-win32/debug.log (size 122)
-Updated data/camry_May16.xml (size 65,261)
+Updated data/car_May16.xml (size 65,261)
 Updated html/sr360/static/js/lib/jquery.ml-keyboard.js (size 17,150)
 
 DDS-v2.1.6a size = 58,113,495,802
