@@ -42,6 +42,7 @@ positional arguments:
     prime-cache         Prime the local cache with the contents of a local
                         directory
     upload-many         Upload multiple trees from the local filesystem
+    compare-packages    Compare two packages
     validate-local-cache
                         Validates the local cache
 
@@ -148,6 +149,25 @@ python s3ts.zip flush-cache junk-1.0 junk-1.2
 ```
 
 The command accepts `--verbose` and `--dry-run` commands making it possible to see how much data will be removed.
+
+## compare-packages
+
+This command fetches the metadata for two packages, and summarizes the differences between them. This is useful for estimating the total size of a change. All sizes shown are in bytes. For example:
+
+```
+$ python s3ts.zip compare-packages DDS-v2.1.6a DDS-v2.1.6b
+Fetching DDS-v2.1.6a...
+Fetching DDS-v2.1.6b...
+---
+Updated config/base_constants.js (size 3,318)
+Updated thirdparty/chrome-win32/debug.log (size 122)
+Updated data/camry_May16.xml (size 65,261)
+Updated html/sr360/static/js/lib/jquery.ml-keyboard.js (size 17,150)
+
+DDS-v2.1.6a size = 58,113,495,802
+DDS-v2.1.6b size = 58,113,495,730
+update size = 85,851
+```
 
 ## upload-many
 The `upload` subcommand (described above) creates a single named tree on S3. The `upload-many` command is used to create a collection of named trees. These trees will generally contains mostly common files, but with certain files that need to vary.
