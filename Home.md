@@ -169,13 +169,72 @@ DDS-v2.1.6b size = 58,113,495,730
 update size = 85,851
 ```
 
+## new-metapackage
+The `new-metapackage` subcommand creates a local template for a metapackage (It doesn't actually push a metapackage to the store). Running the command
+
+```
+$ python s3ts.zip new-metapackage release-x.json
+```
+
+will write a package template to the file `release-x.json`. It is expected that the user will edit this to correctly specify a new package, and then run `upload-metapackage` to upload the metapackage to s3. The json structure is:
+
+```
+{
+  "name": "METANAME-VERSION", 
+  "description": "", 
+  "creationTime": "2017-02-21T14:53:00.332978", 
+  "components": [
+    {
+      "subPackage": {
+        "installPath": "SUBDIR1", 
+        "packageName": "PACKAGE1-VERSION"
+      }
+    }
+  ]
+}
+```
+
+The user is expected to fill in:
+ 
+* `METANAME-VERSION` : the full name of the metapackage
+* `SUBDIR1` : the subdirectory into which the first subpackage is to be installed
+* `PACKAGE1-VERSION` : the full name of the first subpackage
+
+etc. Subpackages can be added or removed as required. Additionally, a special type of subpackage can be specified to support localization. One can write:
+
+```
+      "localizedPackage": {
+        "installPath": "SUBDIR1",
+        "localizedPackageName": "regional-info-{KIOSK_REGION}",
+        "defaultPackageName": "regional-info-default"
+      } 
+```
+
+which specifies that the package to be installed is determined by the region the kiosk (eg if KIOSK_REGION is NSW, then we would install `region-info-NSW`). If the localized package is not available then the default package will be installed.
+ 
+## upload-metapackage
+
+The `upload-metapackage` reads a metapackage description from an existing json file, and uploads it to the store. For example:
+
+```
+$ python s3ts.zip upload-metapackage release-x.json
+```
+
+## download-metapackage
+
+The `download-metapackage` command fetches a named metapackage from the store, and writes it to a local json file. For example:
+
+```
+$ python s3ts.zip download-metapackage release-x release-x.json
+```
+
 ## upload-many
 The `upload` subcommand (described above) creates a single named tree on S3. The `upload-many` command is used to create a collection of named trees. These trees will generally contains mostly common files, but with certain files that need to vary.
 
 Running this command:
 
 ```
-$ python upload-many dds-1.1.7 variants common
+$ python s3ts.zip upload-many dds-1.1.7 variants common
 ```
 
 will upload one tree for each subdirectory in `variants`. Each tree will contain the specific files from `variants` and all of the files from `common`.
